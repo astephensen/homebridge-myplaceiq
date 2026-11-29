@@ -23,8 +23,6 @@ All notable changes to this project are documented here.
 - The Dry Mode, Fan Mode and Fan Speed controls now carry their
   own names (ConfiguredName), so the Home app no longer labels every one of
   them with the accessory's name (e.g. "Aircon").
-- `zonesFollowAircon` (default on): zones show as off while the aircon is
-  off. Zone tiles only open/close their zone, never the aircon.
 - Fan speed, MyFan and zone % changes are recorded in the change log.
 
 ## [0.0.10]
