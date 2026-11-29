@@ -42,6 +42,11 @@ author) did the actual hard part — please consider starring it too.
   how far open it is (5% steps). The hub keeps separate % values for heating
   and cooling; the tile shows and sets the one for the current mode (cool, fan
   and dry use the cooling value). No temperature control is shown for these zones.
+- Zone tiles show as **off while the aircon is off**, even if the zone is open.
+  Like the MyPlaceIQ app, a zone tile only ever opens or closes its zone (and
+  sets its %); it never turns the aircon on or off. Set
+  `"zonesFollowAircon": false` to show each zone's open/closed state
+  regardless of the aircon.
   Set `"zoneControl"` to `"fan"` or `"temperature"` to use one style for every
   zone regardless of what the hub reports (default `"auto"`).
 - **Non-closable zones become the system control.** If a zone can't be
@@ -149,6 +154,7 @@ Options 2/3, add a platform block to your Homebridge `config.json` directly:
 | `pollInterval` | no       | `30`    | Seconds between polls (10–300)                      |
 | `primaryZoneControlsSystem` | no | `true` | Fold whole-system control into a non-closable zone instead of a separate system accessory |
 | `zoneControl` | no | `auto` | `auto` (per zone, from the hub), `fan` (open % slider) or `temperature` (thermostat) for all zones |
+| `zonesFollowAircon` | no | `true` | Show zones as off while the aircon is off |
 | `showPriorityZoneSwitch` | no | `false` | Show an extra Priority switch tile on eligible zones |
 | `hideFanSpeed` | no | `false` | Remove the Fan Speed tile from the system accessory |
 | `hideDryFanSwitches` | no | `false` | Remove the Dry/Fan switches from HomeKit entirely (loses HomeKit access to those modes - see note above) |

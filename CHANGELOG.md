@@ -20,6 +20,8 @@ All notable changes to this project are documented here.
   `temperature` to force one style for all zones.
 - `scripts/pcap-commands.py` to list the commands the official app sends,
   from a packet capture.
+- `zonesFollowAircon` (default on): zones show as off while the aircon is
+  off. Zone tiles only open/close their zone, never the aircon.
 - Fan speed, MyFan and zone % changes are recorded in the change log.
 - `scripts/dump-hub.js` to print the hub's raw state.
 
