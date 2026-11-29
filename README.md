@@ -189,8 +189,56 @@ back-and-forth changes between polls can be missed. Turn on
 
 ### Getting your Client ID and Client Secret
 
-Advantage Air doesn't publish these; the same manual extraction method used
-for the Home Assistant integration works here too:
+Advantage Air doesn't publish these. The app sends them in plain text to the
+hub every time it connects (as `client_id` and `password` headers on the
+WebSocket handshake, where `password` is your client secret), so you can read
+them from a packet capture of the app talking to the hub. Pick whichever
+option suits your devices.
+
+#### Option A: iPhone or iPad, with a Mac
+
+Uses `rvictl`, which ships with Xcode and its command line tools, to capture
+the iOS device's traffic over USB. Nothing needs installing on the phone, and
+the app doesn't need to be paired again.
+
+1. Connect the iPhone/iPad to the Mac by USB, unlock it and tap **Trust** if
+   asked. Make sure it's on the same Wi-Fi as the hub (not mobile data), with
+   the MyPlaceIQ app already set up.
+2. Find the device's UDID:
+   ```
+   xcrun xctrace list devices
+   ```
+3. Start the virtual interface and capture (no port filter - filters often
+   don't work on `rvi0`):
+   ```
+   rvictl -s <UDID>
+   sudo tcpdump -i rvi0 -w ~/Desktop/myplace.pcap
+   ```
+4. Fully close the MyPlaceIQ app and open it again, so it makes a fresh
+   connection to the hub. Wait a few seconds.
+5. Press Ctrl-C to stop `tcpdump`, then remove the virtual interface:
+   ```
+   rvictl -x <UDID>
+   ```
+6. Read the two values out of the connection headers:
+   ```
+   LC_ALL=C grep -aoiE '(client_id|password): *[[:print:]]+' ~/Desktop/myplace.pcap | sort -u
+   ```
+   The `password` value is your client secret. If a value appears more than
+   once, cut short where it was split across packets, use the longest one. Or
+   open the file in [Wireshark](https://www.wireshark.org/download.html) and
+   look for a `GET /ws` request to the hub on port 8086.
+7. Use those two values in the config above, then delete the capture file -
+   it contains them.
+
+The same capture also shows the commands the app sends, which is how
+undocumented ones can be found:
+`python3 scripts/pcap-commands.py ~/Desktop/myplace.pcap` lists them
+(without printing the credentials).
+
+#### Option B: Android emulator, with Wireshark
+
+The same method as for the Home Assistant integration:
 
 1. Install [Wireshark](https://www.wireshark.org/download.html) and an
    Android emulator (e.g. BlueStacks) on the same machine.
@@ -240,14 +288,20 @@ Ported directly from the reference integration's `myplaceiq.py`:
 
 ```
 homebridge-myplaceiq/
-├── index.js                 # registers the platform with Homebridge
-├── config.schema.json       # Homebridge UI settings form
+├── index.js                     # registers the platform with Homebridge
+├── config.schema.json           # Homebridge UI settings form
 ├── package.json
-└── lib/
-    ├── client.js             # WebSocket protocol client (auth, retries, GetFullDataEvent)
-    ├── platform.js           # discovery, polling, accessory lifecycle
-    ├── systemAccessory.js     # Thermostat + Dry/Fan switches for the aircon system
-    └── zoneAccessory.js       # Thermostat + Priority switch for a single zone
+├── lib/
+│   ├── client.js                # WebSocket protocol client (auth, retries, GetFullDataEvent)
+│   ├── platform.js              # discovery, polling, accessory lifecycle
+│   ├── changeLog.js             # daily change log files
+│   ├── systemAccessory.js       # Thermostat + Dry/Fan switches + Fan Speed for the aircon system
+│   ├── zoneAccessory.js         # Thermostat + Priority switch for a temperature zone
+│   └── zonePercentAccessory.js  # open-% fan tile for a percentage zone
+└── scripts/
+    ├── dump-hub.js              # print the hub's raw state
+    ├── pcap-commands.py         # list the app's commands from a packet capture
+    └── release.sh               # release helper
 ```
 
 ## Known limitations / things to sanity-check on your hub
