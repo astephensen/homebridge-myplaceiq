@@ -197,44 +197,34 @@ option suits your devices.
 
 #### Option A: iPhone or iPad, with a Mac
 
-Uses `rvictl`, which ships with Xcode and its command line tools, to capture
+Uses `rvictl`, which ships with Xcode and its command line tools, to watch
 the iOS device's traffic over USB. Nothing needs installing on the phone, and
 the app doesn't need to be paired again.
 
 1. Connect the iPhone/iPad to the Mac by USB, unlock it and tap **Trust** if
    asked. Make sure it's on the same Wi-Fi as the hub (not mobile data), with
    the MyPlaceIQ app already set up.
-2. Find the device's UDID:
-   ```
-   xcrun xctrace list devices
-   ```
-3. Start the virtual interface and capture (no port filter - filters often
-   don't work on `rvi0`):
+2. Start the virtual interface, using the device's UDID from
+   `xcrun xctrace list devices`:
    ```
    rvictl -s <UDID>
-   sudo tcpdump -i rvi0 -w ~/Desktop/myplace.pcap
    ```
-4. Fully close the MyPlaceIQ app and open it again, so it makes a fresh
-   connection to the hub. Wait a few seconds.
-5. Press Ctrl-C to stop `tcpdump`, then remove the virtual interface:
+3. Run this, with your hub's IP address:
    ```
-   rvictl -x <UDID>
+   sudo tcpdump -i rvi0 -l -A -s0 'host <HUB-IP> and tcp port 8086' | grep --line-buffered -aiE 'client_id|password'
    ```
-6. Read the two values out of the connection headers:
-   ```
-   LC_ALL=C grep -aoiE '(client_id|password): *[[:print:]]+' ~/Desktop/myplace.pcap | sort -u
-   ```
-   The `password` value is your client secret. If a value appears more than
-   once, cut short where it was split across packets, use the longest one. Or
-   open the file in [Wireshark](https://www.wireshark.org/download.html) and
-   look for a `GET /ws` request to the hub on port 8086.
-7. Use those two values in the config above, then delete the capture file -
-   it contains them.
+4. Fully close the MyPlaceIQ app and open it again. The `client_id` and
+   `password` lines appear as it connects - the `password` value is your
+   client secret. Press Ctrl-C, then remove the virtual interface with
+   `rvictl -x <UDID>`.
+5. Use those two values in the config above.
 
-The same capture also shows the commands the app sends, which is how
-undocumented ones can be found:
-`python3 scripts/pcap-commands.py ~/Desktop/myplace.pcap` lists them
-(without printing the credentials).
+To see the commands the app sends (how undocumented ones like the zone %
+command were found), save a capture instead with
+`sudo tcpdump -i rvi0 -w capture.pcap`, use the app, then run
+`python3 scripts/pcap-commands.py capture.pcap`. It lists the commands
+without printing the credentials, but the capture file contains them, so
+delete it afterwards.
 
 #### Option B: Android emulator, with Wireshark
 
