@@ -82,6 +82,9 @@ author) did the actual hard part — please consider starring it too.
   whichever applies to the current mode. Fan speed can't be changed in Dry
   mode. Turning this tile off or on turns the whole system off or on. Set
   `"hideFanSpeed": true` to remove it.
+- Set `"fanModeAsSwitch": true` to show fan-only mode as a plain **"Fan Only"**
+  switch (next to Dry Mode) instead of a fan tile, so the only fan tile is Fan
+  Speed.
 - An optional **"Priority"** switch per zone (only for zones where the hub
   reports `isPriorityZoneAllowed`), off by default — enable with
   `"showPriorityZoneSwitch": true` if you want it back as a second tile.
@@ -156,6 +159,7 @@ Options 2/3, add a platform block to your Homebridge `config.json` directly:
 | `zoneControl` | no | `auto` | `auto` (per zone, from the hub), `fan` (open % slider) or `temperature` (thermostat) for all zones |
 | `zonesFollowAircon` | no | `true` | Show zones as off while the aircon is off |
 | `showPriorityZoneSwitch` | no | `false` | Show an extra Priority switch tile on eligible zones |
+| `fanModeAsSwitch` | no | `false` | Show fan-only mode as a "Fan Only" switch instead of a fan tile |
 | `hideFanSpeed` | no | `false` | Remove the Fan Speed tile from the system accessory |
 | `hideDryFanSwitches` | no | `false` | Remove the Dry/Fan switches from HomeKit entirely (loses HomeKit access to those modes - see note above) |
 | `logChangesToConsole` | no | `false` | Also print each change in the Homebridge log (changes are always written to the change log files - see below) |

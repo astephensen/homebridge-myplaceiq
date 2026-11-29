@@ -87,6 +87,12 @@
         "default": false,
         "description": "Removes the Dry Mode and Fan Mode switches from HomeKit entirely. Note: HomeKit's thermostat has no Dry/Fan slot, so enabling this means Dry and Fan modes become inaccessible via HomeKit (no Siri, no automations) - only Off/Heat/Cool remain controllable there."
       },
+      "fanModeAsSwitch": {
+        "title": "Show Fan mode as a plain switch",
+        "type": "boolean",
+        "default": false,
+        "description": "Shows fan-only mode as a \"Fan Only\" switch next to Dry Mode, instead of a fan tile, so it isn't confused with the Fan Speed tile."
+      },
       "hideFanSpeed": {
         "title": "Hide the Fan Speed control",
         "type": "boolean",
@@ -121,6 +127,7 @@
     "zonesFollowAircon",
     "showPriorityZoneSwitch",
     "hideDryFanSwitches",
+    "fanModeAsSwitch",
     "hideFanSpeed",
     "logChangesToConsole",
     "changeLogRetentionDays"
