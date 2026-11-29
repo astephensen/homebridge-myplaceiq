@@ -36,6 +36,14 @@ author) did the actual hard part — please consider starring it too.
   whether the zone is actually heating or cooling right now. Each zone also has
   current and target temperature. Just the one tile per zone — no extra switch — unless
   you turn on `showPriorityZoneSwitch` (see below).
+- Zones the hub reports as **percentage** zones (`"zoneType": "percentage"`,
+  set to a fixed open % in the app instead of a temperature) are a single
+  **fan tile** instead: on/off opens or closes the zone, and the slider sets
+  how far open it is (5% steps). The hub keeps separate % values for heating
+  and cooling; the tile shows and sets the one for the current mode (cool, fan
+  and dry use the cooling value). No temperature control is shown for these zones.
+  Set `"zoneControl"` to `"fan"` or `"temperature"` to use one style for every
+  zone regardless of what the hub reports (default `"auto"`).
 - **Non-closable zones become the system control.** If a zone can't be
   independently turned off (the hub reports `isClickable: false` — typically
   a zone like "Family" that always stays open), that zone's accessory is
@@ -61,6 +69,14 @@ author) did the actual hard part — please consider starring it too.
   disabled), you instead get one plain **Thermostat** accessory for the whole
   aircon system (Off/Heat/Cool + target temperature) plus its own Dry/Fan
   switches, and every zone is a normal Off/Auto Thermostat.
+- A **"Fan Speed"** fan tile on the system accessory. The slider sets the
+  aircon's fan speed (low / medium / high, or however many speeds your unit
+  reports in `allowedFanSpeeds`), and its Auto/Manual toggle turns the hub's
+  MyFan auto speed on or off. The hub keeps separate fan settings for heating
+  and cooling (fan-only mode uses the cooling ones), so the tile shows and sets
+  whichever applies to the current mode. Fan speed can't be changed in Dry
+  mode. Turning this tile off or on turns the whole system off or on. Set
+  `"hideFanSpeed": true` to remove it.
 - An optional **"Priority"** switch per zone (only for zones where the hub
   reports `isPriorityZoneAllowed`), off by default — enable with
   `"showPriorityZoneSwitch": true` if you want it back as a second tile.
@@ -132,7 +148,9 @@ Options 2/3, add a platform block to your Homebridge `config.json` directly:
 | `clientSecret` | yes      | —       | Same as above                                       |
 | `pollInterval` | no       | `30`    | Seconds between polls (10–300)                      |
 | `primaryZoneControlsSystem` | no | `true` | Fold whole-system control into a non-closable zone instead of a separate system accessory |
+| `zoneControl` | no | `auto` | `auto` (per zone, from the hub), `fan` (open % slider) or `temperature` (thermostat) for all zones |
 | `showPriorityZoneSwitch` | no | `false` | Show an extra Priority switch tile on eligible zones |
+| `hideFanSpeed` | no | `false` | Remove the Fan Speed tile from the system accessory |
 | `hideDryFanSwitches` | no | `false` | Remove the Dry/Fan switches from HomeKit entirely (loses HomeKit access to those modes - see note above) |
 | `logChangesToConsole` | no | `false` | Also print each change in the Homebridge log (changes are always written to the change log files - see below) |
 | `changeLogRetentionDays` | no | `30` | How long change log files are kept (1-365 days) |
@@ -197,7 +215,16 @@ Ported directly from the reference integration's `myplaceiq.py`:
 - To act: `{ commands: [{ "__type": "SetAirconOnOff", "airconId": "...", "isOn": true }] }`
   and similar `__type`s (`SetAirconMode`, `SetAirconHeatTemperature`,
   `SetAirconCoolTemperature`, `SetZoneOpenClose`, `SetZoneHeatTemperature`,
-  `SetZoneCoolTemperature`, `SetPriorityZone`).
+  `SetZoneCoolTemperature`, `SetPriorityZone`, `SetAirconHeatFanSpeed`,
+  `SetAirconCoolFanSpeed`, `SetMyFanHeatingEnabled`, `SetMyFanCoolingEnabled`).
+- `node scripts/dump-hub.js <host> <clientId> <clientSecret> [port]` prints the
+  raw `GetFullDataEvent` body, handy for checking what your hub reports.
+- Percentage zones use `SetZoneCoolPercentage` / `SetZoneHeatPercentage`
+  (`{ zoneId, percent }`). The cool one was captured from the official app;
+  the heat one is assumed to follow the same pattern.
+- `python3 scripts/pcap-commands.py capture.pcap` prints the commands the
+  official app sent, from a packet capture of the phone (e.g. via `rvictl`
+  and `tcpdump -i rvi0 -w capture.pcap`). Useful for finding new commands.
 
 ## Project layout
 

@@ -43,6 +43,32 @@
         "default": true,
         "description": "If a zone can't be independently turned off (e.g. \"Family\"), show it as the full system thermostat (Off/Heat/Cool + Dry/Fan) instead of creating a separate system accessory."
       },
+      "zoneControl": {
+        "title": "Zone control",
+        "type": "string",
+        "default": "auto",
+        "oneOf": [
+          {
+            "title": "Automatic (follow each zone's setting on the hub)",
+            "enum": [
+              "auto"
+            ]
+          },
+          {
+            "title": "Fan tile: open/closed and % open",
+            "enum": [
+              "fan"
+            ]
+          },
+          {
+            "title": "Thermostat: open/closed and target temperature",
+            "enum": [
+              "temperature"
+            ]
+          }
+        ],
+        "description": "How zones appear in HomeKit. Automatic uses the fan tile for zones the hub runs by percentage and a thermostat for zones it runs by temperature. A zone only follows the control type it's set to on the hub (in the MyPlaceIQ app), so forcing a zone to the other type gives you a tile whose slider or target temperature may have no effect."
+      },
       "showPriorityZoneSwitch": {
         "title": "Show a Priority switch on eligible zones",
         "type": "boolean",
@@ -54,6 +80,12 @@
         "type": "boolean",
         "default": false,
         "description": "Removes the Dry Mode and Fan Mode switches from HomeKit entirely. Note: HomeKit's thermostat has no Dry/Fan slot, so enabling this means Dry and Fan modes become inaccessible via HomeKit (no Siri, no automations) - only Off/Heat/Cool remain controllable there."
+      },
+      "hideFanSpeed": {
+        "title": "Hide the Fan Speed control",
+        "type": "boolean",
+        "default": false,
+        "description": "Removes the Fan Speed tile (speed slider plus Auto/Manual for MyFan) from the system accessory."
       },
       "logChangesToConsole": {
         "title": "Also show changes in the Homebridge log",
@@ -79,8 +111,10 @@
     "clientSecret",
     "pollInterval",
     "primaryZoneControlsSystem",
+    "zoneControl",
     "showPriorityZoneSwitch",
     "hideDryFanSwitches",
+    "hideFanSpeed",
     "logChangesToConsole",
     "changeLogRetentionDays"
   ]

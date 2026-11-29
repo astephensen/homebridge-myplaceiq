@@ -2,6 +2,27 @@
 
 All notable changes to this project are documented here.
 
+## [Unreleased]
+### Added
+- Fan speed control: a "Fan Speed" Fanv2 tile on the system accessory. The
+  slider maps to the hub's fan speeds (`allowedFanSpeeds`, usually 3) and the
+  Auto/Manual toggle is MyFan. Applies to the heating or cooling fan settings
+  depending on the current mode; not adjustable in Dry mode. Uses
+  `SetAirconHeatFanSpeed` / `SetAirconCoolFanSpeed` and
+  `SetMyFanHeatingEnabled` / `SetMyFanCoolingEnabled`, as in the reference
+  Home Assistant integration. `hideFanSpeed` removes the tile.
+- Percentage zones (`zoneType: "percentage"`) are now a Fanv2 tile: on/off
+  opens/closes the zone and the slider sets its open % (heating or cooling
+  value depending on mode), with no temperature control. Temperature zones
+  are unchanged.
+  Uses `SetZoneCoolPercentage` / `SetZoneHeatPercentage`.
+- `zoneControl` option: `auto` (default, per zone from the hub), `fan` or
+  `temperature` to force one style for all zones.
+- `scripts/pcap-commands.py` to list the commands the official app sends,
+  from a packet capture.
+- Fan speed, MyFan and zone % changes are recorded in the change log.
+- `scripts/dump-hub.js` to print the hub's raw state.
+
 ## [0.0.10]
 ### Added
 - Change log. Every change is written to a daily file
