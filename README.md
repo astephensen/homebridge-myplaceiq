@@ -219,13 +219,6 @@ the app doesn't need to be paired again.
    `rvictl -x <UDID>`.
 5. Use those two values in the config above.
 
-To see the commands the app sends (how undocumented ones like the zone %
-command were found), save a capture instead with
-`sudo tcpdump -i rvi0 -w capture.pcap`, use the app, then run
-`python3 scripts/pcap-commands.py capture.pcap`. It lists the commands
-without printing the credentials, but the capture file contains them, so
-delete it afterwards.
-
 #### Option B: Android emulator, with Wireshark
 
 The same method as for the Home Assistant integration:
@@ -265,14 +258,9 @@ Ported directly from the reference integration's `myplaceiq.py`:
   `SetAirconCoolTemperature`, `SetZoneOpenClose`, `SetZoneHeatTemperature`,
   `SetZoneCoolTemperature`, `SetPriorityZone`, `SetAirconHeatFanSpeed`,
   `SetAirconCoolFanSpeed`, `SetMyFanHeatingEnabled`, `SetMyFanCoolingEnabled`).
-- `node scripts/dump-hub.js <host> <clientId> <clientSecret> [port]` prints the
-  raw `GetFullDataEvent` body, handy for checking what your hub reports.
 - Percentage zones use `SetZoneCoolPercentage` / `SetZoneHeatPercentage`
   (`{ zoneId, percent }`). The cool one was captured from the official app;
   the heat one is assumed to follow the same pattern.
-- `python3 scripts/pcap-commands.py capture.pcap` prints the commands the
-  official app sent, from a packet capture of the phone (e.g. via `rvictl`
-  and `tcpdump -i rvi0 -w capture.pcap`). Useful for finding new commands.
 
 ## Project layout
 
@@ -281,17 +269,13 @@ homebridge-myplaceiq/
 ├── index.js                     # registers the platform with Homebridge
 ├── config.schema.json           # Homebridge UI settings form
 ├── package.json
-├── lib/
-│   ├── client.js                # WebSocket protocol client (auth, retries, GetFullDataEvent)
-│   ├── platform.js              # discovery, polling, accessory lifecycle
-│   ├── changeLog.js             # daily change log files
-│   ├── systemAccessory.js       # Thermostat + Dry/Fan switches + Fan Speed for the aircon system
-│   ├── zoneAccessory.js         # Thermostat + Priority switch for a temperature zone
-│   └── zonePercentAccessory.js  # open-% fan tile for a percentage zone
-└── scripts/
-    ├── dump-hub.js              # print the hub's raw state
-    ├── pcap-commands.py         # list the app's commands from a packet capture
-    └── release.sh               # release helper
+└── lib/
+    ├── client.js                # WebSocket protocol client (auth, retries, GetFullDataEvent)
+    ├── platform.js              # discovery, polling, accessory lifecycle
+    ├── changeLog.js             # daily change log files
+    ├── systemAccessory.js       # Thermostat + Dry/Fan switches + Fan Speed for the aircon system
+    ├── zoneAccessory.js         # Thermostat + Priority switch for a temperature zone
+    └── zonePercentAccessory.js  # open-% fan tile for a percentage zone
 ```
 
 ## Known limitations / things to sanity-check on your hub

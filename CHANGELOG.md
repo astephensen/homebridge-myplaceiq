@@ -18,8 +18,6 @@ All notable changes to this project are documented here.
   Uses `SetZoneCoolPercentage` / `SetZoneHeatPercentage`.
 - `zoneControl` option: `auto` (default, per zone from the hub), `fan` or
   `temperature` to force one style for all zones.
-- `scripts/pcap-commands.py` to list the commands the official app sends,
-  from a packet capture.
 - `fanModeAsSwitch`: show fan-only mode as a "Fan Mode" switch instead of
   a fan tile, so it isn't confused with Fan Speed.
 - The Dry Mode, Fan Mode and Fan Speed controls now carry their
@@ -28,7 +26,6 @@ All notable changes to this project are documented here.
 - `zonesFollowAircon` (default on): zones show as off while the aircon is
   off. Zone tiles only open/close their zone, never the aircon.
 - Fan speed, MyFan and zone % changes are recorded in the change log.
-- `scripts/dump-hub.js` to print the hub's raw state.
 
 ## [0.0.10]
 ### Added
