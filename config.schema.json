@@ -91,7 +91,7 @@
         "title": "Show Fan mode as a plain switch",
         "type": "boolean",
         "default": false,
-        "description": "Shows fan-only mode as a \"Fan Only\" switch next to Dry Mode, instead of a fan tile, so it isn't confused with the Fan Speed tile."
+        "description": "Shows fan-only mode as a \"Fan Mode\" switch next to Dry Mode, instead of a fan tile, so it isn't confused with the Fan Speed tile."
       },
       "hideFanSpeed": {
         "title": "Hide the Fan Speed control",

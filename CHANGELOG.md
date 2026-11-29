@@ -20,9 +20,9 @@ All notable changes to this project are documented here.
   `temperature` to force one style for all zones.
 - `scripts/pcap-commands.py` to list the commands the official app sends,
   from a packet capture.
-- `fanModeAsSwitch`: show fan-only mode as a "Fan Only" switch instead of
+- `fanModeAsSwitch`: show fan-only mode as a "Fan Mode" switch instead of
   a fan tile, so it isn't confused with Fan Speed.
-- The Dry Mode, Fan Mode / Fan Only and Fan Speed controls now carry their
+- The Dry Mode, Fan Mode and Fan Speed controls now carry their
   own names (ConfiguredName), so the Home app no longer labels every one of
   them with the accessory's name (e.g. "Aircon").
 - `zonesFollowAircon` (default on): zones show as off while the aircon is
