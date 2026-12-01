@@ -23,9 +23,8 @@ All notable changes to this project are documented here.
 - The Dry Mode, Fan Mode and Fan Speed controls now carry their
   own names (ConfiguredName), so the Home app no longer labels every one of
   them with the accessory's name (e.g. "Aircon").
-- `zonesControlAircon` option (off by default): closing the last open zone
-  from HomeKit turns the aircon off; opening a zone while it's off turns it
-  back on.
+- `zonesOffWhenAirconOff` option (off by default): zone tiles show as off
+  while the aircon is off. Display only - zones can still be adjusted.
 - `balanceZones` option (off by default): after a HomeKit change, raises
   the other open percentage zones so the open ones add up to at least 100%,
   and refuses to close the last open zone from HomeKit. App and wall-panel

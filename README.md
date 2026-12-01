@@ -43,24 +43,21 @@ author) did the actual hard part — please consider starring it too.
   and cooling; the tile shows and sets the one for the current mode (cool, fan
   and dry use the cooling value). No temperature control is shown for these zones.
 - Like the MyPlaceIQ app, a zone tile shows whether the zone is open or
-  closed, and by default only opens or closes that zone (and sets its %); it
-  doesn't turn the aircon on or off unless `zonesControlAircon` is on (below).
-- Optional **zones control the aircon** (`"zonesControlAircon": true`):
-  closing the last open zone from HomeKit turns the aircon off (then closes
-  the zone), and opening a zone from HomeKit while the aircon is off turns
-  the aircon back on in its last mode (after opening the zone). Zones that
-  were left open when the aircon was turned off some other way still show as
-  open; close and reopen one to start the aircon from a zone.
+  closed, and only ever opens or closes that zone (and sets its %); it never
+  turns the aircon on or off.
+- Optional **zones show off while the aircon is off**
+  (`"zonesOffWhenAirconOff": true`): every zone tile shows as off while the
+  aircon is off, even if the zone is open. Display only - you can still open,
+  close or adjust a zone and the change goes to the hub, but its tile goes
+  back to off until the aircon is turned on.
 - Optional **zone balancing** (`"balanceZones": true`), to avoid choking the
   system by closing too much of it off. When a zone is turned down or closed
   from HomeKit and the open percentage zones would add up to less than 100%,
   the other open zones are raised evenly to make up the difference, before
   the change is sent. The zone you changed keeps the % you asked for unless
   the others are already at 100%, in which case it's raised too. HomeKit also
-  can't close the last open zone (the tile flips back to on) - unless
-  `zonesControlAircon` is on, in which case closing it turns the aircon off.
-  For example, with TV Room at 30%, setting Master Bedroom to 20% raises TV
-  Room to 80%.
+  can't close the last open zone (the tile flips back to on). For example,
+  with TV Room at 30%, setting Master Bedroom to 20% raises TV Room to 80%.
   Only changes made from HomeKit are balanced - the MyPlaceIQ app and wall
   panel are left alone - and only the current mode's % (heat or cool) is
   checked. Temperature zones count as open zones but not towards the 100%,
@@ -177,7 +174,7 @@ Options 2/3, add a platform block to your Homebridge `config.json` directly:
 | `pollInterval` | no       | `30`    | Seconds between polls (10–300)                      |
 | `primaryZoneControlsSystem` | no | `true` | Fold whole-system control into a non-closable zone instead of a separate system accessory |
 | `zoneControl` | no | `auto` | `auto` (per zone, from the hub), `fan` (open % slider) or `temperature` (thermostat) for all zones |
-| `zonesControlAircon` | no | `false` | Closing the last open zone turns the aircon off; opening a zone while it's off turns it on |
+| `zonesOffWhenAirconOff` | no | `false` | Show zone tiles as off while the aircon is off (display only) |
 | `balanceZones` | no | `false` | Keep open percentage zones adding up to at least 100% after HomeKit changes, and don't let HomeKit close the last open zone |
 | `showPriorityZoneSwitch` | no | `false` | Show an extra Priority switch tile on eligible zones |
 | `fanModeAsSwitch` | no | `false` | Show fan-only mode as a "Fan Mode" switch instead of a fan tile |
