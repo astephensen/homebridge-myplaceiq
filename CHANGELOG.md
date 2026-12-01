@@ -23,6 +23,10 @@ All notable changes to this project are documented here.
 - The Dry Mode, Fan Mode and Fan Speed controls now carry their
   own names (ConfiguredName), so the Home app no longer labels every one of
   them with the accessory's name (e.g. "Aircon").
+- `balanceZones` option (off by default): after a HomeKit change, raises
+  the other open percentage zones so the open ones add up to at least 100%,
+  and refuses to close the last open zone from HomeKit. App and wall-panel
+  changes aren't adjusted.
 - Fan speed, MyFan and zone % changes are recorded in the change log.
 
 ## [0.0.10]

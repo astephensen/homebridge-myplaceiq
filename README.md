@@ -45,6 +45,20 @@ author) did the actual hard part — please consider starring it too.
 - Like the MyPlaceIQ app, a zone tile shows whether the zone is open or
   closed, and only ever opens or closes that zone (and sets its %); it never
   turns the aircon on or off.
+- Optional **zone balancing** (`"balanceZones": true`), to avoid choking the
+  system by closing too much of it off. When a zone is turned down or closed
+  from HomeKit and the open percentage zones would add up to less than 100%,
+  the other open zones are raised evenly to make up the difference, before
+  the change is sent. The zone you changed keeps the % you asked for unless
+  the others are already at 100%, in which case it's raised too. HomeKit also
+  can't close the last open zone (the tile flips back to on). For example,
+  with TV Room at 30%, setting Master Bedroom to 20% raises TV Room to 80%.
+  Only changes made from HomeKit are balanced - the MyPlaceIQ app and wall
+  panel are left alone - and only the current mode's % (heat or cool) is
+  checked. Temperature zones count as open zones but not towards the 100%,
+  since the hub moves their dampers itself. This is an extra safeguard, not a
+  replacement for the system's own spill/dump protection. Each raise is
+  written to the change log.
   Set `"zoneControl"` to `"fan"` or `"temperature"` to use one style for every
   zone regardless of what the hub reports (default `"auto"`).
 - **Non-closable zones become the system control.** If a zone can't be
@@ -155,6 +169,7 @@ Options 2/3, add a platform block to your Homebridge `config.json` directly:
 | `pollInterval` | no       | `30`    | Seconds between polls (10–300)                      |
 | `primaryZoneControlsSystem` | no | `true` | Fold whole-system control into a non-closable zone instead of a separate system accessory |
 | `zoneControl` | no | `auto` | `auto` (per zone, from the hub), `fan` (open % slider) or `temperature` (thermostat) for all zones |
+| `balanceZones` | no | `false` | Keep open percentage zones adding up to at least 100% after HomeKit changes, and don't let HomeKit close the last open zone |
 | `showPriorityZoneSwitch` | no | `false` | Show an extra Priority switch tile on eligible zones |
 | `fanModeAsSwitch` | no | `false` | Show fan-only mode as a "Fan Mode" switch instead of a fan tile |
 | `hideFanSpeed` | no | `false` | Remove the Fan Speed tile from the system accessory |
@@ -272,6 +287,7 @@ homebridge-myplaceiq/
     ├── changeLog.js             # daily change log files
     ├── systemAccessory.js       # Thermostat + Dry/Fan switches + Fan Speed for the aircon system
     ├── zoneAccessory.js         # Thermostat + Priority switch for a temperature zone
+    ├── zoneBalance.js           # balanceZones: keep open zones adding up to 100%
     └── zonePercentAccessory.js  # open-% fan tile for a percentage zone
 ```
 
