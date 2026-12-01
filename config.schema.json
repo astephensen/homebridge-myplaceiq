@@ -69,6 +69,12 @@
         ],
         "description": "How zones appear in HomeKit. Automatic uses the fan tile for zones the hub runs by percentage and a thermostat for zones it runs by temperature. A zone only follows the control type it's set to on the hub (in the MyPlaceIQ app), so forcing a zone to the other type gives you a tile whose slider or target temperature may have no effect."
       },
+      "zonesControlAircon": {
+        "title": "Zones turn the aircon on and off",
+        "type": "boolean",
+        "default": false,
+        "description": "Closing the last open zone from HomeKit turns the aircon off, and opening a zone from HomeKit while the aircon is off turns it back on (in its last mode). With zone balancing on, this replaces its refusal to close the last open zone."
+      },
       "balanceZones": {
         "title": "Keep open zones adding up to at least 100%",
         "type": "boolean",
@@ -124,6 +130,7 @@
     "pollInterval",
     "primaryZoneControlsSystem",
     "zoneControl",
+    "zonesControlAircon",
     "balanceZones",
     "showPriorityZoneSwitch",
     "hideDryFanSwitches",
